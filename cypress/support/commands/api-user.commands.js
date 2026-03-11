@@ -6,6 +6,7 @@ Cypress.Commands.add('CreateUser', (user) => {
     cy.request({
             method: 'POST',
             url: 'http://localhost:8400/api/user/create',
+            failOnStatusCode: false, 
             body: user
         })
 })
@@ -33,6 +34,7 @@ Cypress.Commands.add('DeleteUser', (userId) => {
 Cypress.Commands.add('GetUserById', (userId) => {
     cy.request({
         method: 'GET',
+        failOnStatusCode: false, 
         url: `http://localhost:8400/api/user/${userId}`
     })
 })
@@ -44,14 +46,8 @@ Cypress.Commands.add('GetAllUsers', () => {
     })
 })
 
-Cypress.Commands.add('DeleteAllUsers',  () => {
-    cy.GetAllUsers().then((response) => {
-        const users = response.body;
-
-        const visibleUsers = users.filter(user => user.show === 1);
-
-        visibleUsers.forEach(user => {
-            cy.DeleteUser(user.id_user);
-        })
+Cypress.Commands.add('DeleteAllCreatedUsers',  (createdUsersId) => {
+    createdUsersId.forEach(userId => {
+        cy.DeleteUser(userId);
     })
 })
