@@ -203,7 +203,7 @@ E o usuário não deve aparecer nas listagens normais (soft delete)
 - **Severidade:** 🔴 Alta
 - **Prints Disponível:** https://outstanding-silk-0b5.notion.site/297a2912f24d803980e8f64aba650399?v=297a2912f24d80e2b5c0000cc0ea1c91&pvs=73
 
-#### 5. Campo "Telefone" - Não Obrigatório
+#### 5. Campo "Telefone"
 - **Bug:** Campo "Telefone" não está como obrigatório
 - **Comportamento Esperado:** Campo deveria ser obrigatório conforme regras de negócio
 - **Comportamento Atual:** É possível criar usuário sem preencher "Telefone"
@@ -211,7 +211,7 @@ E o usuário não deve aparecer nas listagens normais (soft delete)
 - **Severidade:** 🟡 Média
 - **Prints Disponível:** https://outstanding-silk-0b5.notion.site/297a2912f24d803980e8f64aba650399?v=297a2912f24d80e2b5c0000cc0ea1c91&pvs=73
 
-#### 6. Campo "Cidade de Nascimento" - Não Obrigatório
+#### 6. Campo "Cidade de Nascimento"
 - **Bug:** Campo "Cidade de nascimento" não está como obrigatório
 - **Comportamento Esperado:** Campo deveria ser obrigatório conforme regras de negócio
 - **Comportamento Atual:** É possível criar usuário sem preencher "Cidade de nascimento"
