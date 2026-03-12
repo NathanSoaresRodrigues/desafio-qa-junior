@@ -1,0 +1,6 @@
+{
+  "allure": {
+    "resultsDir": "allure-results",
+    "reportDir": "allure-report"
+  }
+}

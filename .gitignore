@@ -18,6 +18,10 @@ cypress/videos/
 cypress/screenshots/
 cypress/downloads/
 
+# Allure Reports
+allure-results/
+allure-report/
+
 # Build
 dist/
 build/

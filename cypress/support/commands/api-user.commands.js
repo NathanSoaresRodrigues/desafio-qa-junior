@@ -1,6 +1,6 @@
-// *************************************
-// Requests para os endpoints de usuário
-// *************************************
+// ****************************************
+// Requests para os endpoints de Usuários
+// ****************************************
 
 Cypress.Commands.add('CreateUser', (user) => {
     cy.request({

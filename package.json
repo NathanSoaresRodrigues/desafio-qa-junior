@@ -4,12 +4,20 @@
   "description": "Resolução de Desafio Técnico",
   "main": "index.js",
   "scripts": {
-    "test": "test"
+    "test": "test",
+    "cypress:run": "npx cypress run",
+    "cypress:run:e2e": "npx cypress run --spec 'cypress/tests/e2e/**/*.e2e.js'",
+    "cypress:run:api": "npx cypress run --spec 'cypress/tests/api/**/*.test.js'",
+    "allure:report": "npx allure generate allure-results -o allure-report --clean",
+    "allure:open": "npx allure open allure-report",
+    "test:e2e:report": "npm run cypress:run:e2e && npm run allure:report && npm run allure:open",
+    "test:api:report": "npm run cypress:run:api && npm run allure:report && npm run allure:open"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@faker-js/faker": "^10.3.0",
+    "allure-cypress": "^3.6.0",
     "cypress": "^15.11.0"
   }
 }

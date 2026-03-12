@@ -9,7 +9,7 @@ describe('Teste de API de Usuário', () => {
 
     describe('Create User Tests', () => {
 
-        it('should create new user without attribute name', () => {
+        it('should not create new user without attribute name', () => {
             const user = {
                 email: faker.internet.email(),
                 companies: [1]
@@ -23,7 +23,7 @@ describe('Teste de API de Usuário', () => {
             })
         })
     
-        it('should create new user with null name', () => {
+        it('should not create new user with null name', () => {
             const user = {
                 name: null,
                 email: faker.internet.email(),
@@ -38,7 +38,7 @@ describe('Teste de API de Usuário', () => {
             })
         })
     
-        it('should create new user without attribute email', () => {
+        it('should not create new user without attribute email', () => {
             const user = {
                 name: faker.person.fullName(),
                 companies: [1]
@@ -52,7 +52,7 @@ describe('Teste de API de Usuário', () => {
             })
         })
     
-        it('should create new user with null email', () => {
+        it('should not create new user with null email', () => {
             const user = {
                 name: faker.person.fullName(),
                 email: null,
@@ -67,7 +67,7 @@ describe('Teste de API de Usuário', () => {
             })
         })
     
-        it('should create new user without attribute companies', () => {
+        it('should not create new user without attribute companies', () => {
             const user = {
                 name: faker.person.fullName(),
                 email: faker.internet.email(),
@@ -81,7 +81,7 @@ describe('Teste de API de Usuário', () => {
             })
         })
     
-        it('should create new user with null companies', () => {
+        it('should not create new user with null companies', () => {
             const user = {
                 name: faker.person.fullName(),
                 email: faker.internet.email(),
@@ -93,6 +93,34 @@ describe('Teste de API de Usuário', () => {
                     : null;
                 expect(response.status).to.eq(400);
                 expect(response.body).to.have.property("message", "invalid data!");
+            })
+        })
+
+        it('should not create two different users with the same email', () => {
+            const email = faker.internet.email();
+            const user1 = {
+                name: faker.person.fullName(),
+                email: email,
+                companies: [1]
+            }
+            const user2 = {
+                name: faker.person.fullName(),
+                email: email,
+                companies: [4]
+            }
+            cy.CreateUser(user1).then((response) => {
+                response.status === 200 
+                    ? createdUsersId.push(response.body.id_user) 
+                    : null;
+                expect(response.status).to.eq(200);
+                
+                cy.CreateUser(user2).then((response) => {
+                    response.status === 200 
+                        ? createdUsersId.push(response.body.id_user) 
+                        : null;
+                    expect(response.status).to.eq(400);
+                    expect(response.body).to.have.property("message");
+                })
             })
         })
     
@@ -218,7 +246,7 @@ describe('Teste de API de Usuário', () => {
             })
         })
 
-        it('should show all the companies', () => {
+        it("should show all the user's companies", () => {
             const user = {
                 name: faker.person.fullName(),
                 email: faker.internet.email(),

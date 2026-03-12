@@ -1,11 +1,12 @@
-// *************************************
-// Requests para os endpoints de usuário
-// *************************************
+// ****************************************
+// Requests para os endpoints de Empresas
+// ****************************************
 
 Cypress.Commands.add('CreateCompany', (company) => {
     cy.request({
             method: 'POST',
             url: 'http://localhost:8400/api/company/create',
+            failOnStatusCode: false,
             body: company
         })
 })
@@ -21,7 +22,8 @@ Cypress.Commands.add('UpdateCompany', (company, companyId) => {
 Cypress.Commands.add('DeleteCompany', (companyId) => {
     cy.request({
         method: 'DELETE',
-        url: `http://localhost:8400/api/company/${companyId}/delete`
+        url: `http://localhost:8400/api/company/${companyId}/delete`,
+        failOnStatusCode: false
     })
 })
 
@@ -29,7 +31,8 @@ Cypress.Commands.add('DeleteCompany', (companyId) => {
 Cypress.Commands.add('GetCompanyById', (companyId) => {
     cy.request({
         method: 'GET',
-        url: `http://localhost:8400/api/company/${companyId}`
+        url: `http://localhost:8400/api/company/${companyId}`,
+        failOnStatusCode: false
     })
 })
 
@@ -49,5 +52,13 @@ Cypress.Commands.add('DeleteAllCompanies',  () => {
         visibleCompanies.forEach(company => {
             cy.DeleteCompany(company.id_company);
         })
+    })
+})
+
+Cypress.Commands.add('DeleteAllCreatedCompanies',  (createdCompaniesId) => {
+    return cy.wrap(null).then(() => {
+        return createdCompaniesId.reduce((promise, companyId) => {
+            return promise.then(() => cy.DeleteCompany(companyId));
+        }, cy.wrap(null));
     })
 })
